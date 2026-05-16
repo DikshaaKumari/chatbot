@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduBot - School Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <h2>🎓 EduBot</h2>
+      <p>School Assistant</p>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-item active" id="newChatBtn">
+        <span class="icon">💬</span>
+        <div class="text">New Chat <span class="sub">Start a new conversation</span></div>
+      </div>
+      <div class="nav-divider"></div>
+      <div class="nav-item" id="uploadTrigger">
+        <span class="icon">📄</span>
+        <div class="text">Upload PDF/Documents <span class="sub">Add school documents</span></div>
+      </div>
+      <input type="file" id="uploadInput" accept=".pdf,.docx,.txt" style="display:none" />
+      <div class="nav-item" id="newsBtn">
+        <span class="icon">📰</span>
+        <div class="text">News & Announcements <span class="sub">Latest school updates</span></div>
+      </div>
+      <div class="nav-divider"></div>
+      <div class="nav-item" id="historyBtn">
+        <span class="icon">🕘</span>
+        <div class="text">History <span class="sub">View past conversations</span></div>
+      </div>
+      <div class="nav-item" id="noticesBtn">
+        <span class="icon">🔔</span>
+        <div class="text">Important Notices <span class="sub">Important information</span></div>
+      </div>
+      <div class="nav-divider"></div>
+      <div class="nav-item" id="adminBtn">
+        <span class="icon">⚙️</span>
+        <div class="text">Admin Console <span class="sub">Manage system & documents</span></div>
+      </div>
+      <div class="nav-item" id="logoutBtn">
+        <span class="icon">🚪</span>
+        <div class="text">Logout <span class="sub">Sign out from account</span></div>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="bot-status">
+        <span class="online-dot"></span> 🤖 EduBot ● Online
+      </div>
+      <span>Powered by Gemini + RAG</span>
+    </div>
+  </aside>
+
+  <!-- Main Chat Area -->
+  <main class="main">
+    <div class="chat-container" id="chatContainer">
+      <!-- Welcome -->
+      <div class="welcome" id="welcomeBlock">
+        <h3>Hello! 👋</h3>
+        <p>I’m EduBot, your school assistant.<br>Ask me anything about your school. I’ll answer based on uploaded documents.</p>
+        <div class="model-row">
+          <select id="modelSelect">
+            <option value="gemini">Gemini 2.0 Flash</option>
+            <option value="deepseek">DeepSeek Chat</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Suggestion cards -->
+      <div class="suggestions" id="suggestionCards">
+        <p>How can I help you today?</p>
+        <div class="card-grid">
+          <div class="suggestion-card" data-query="Show me the school calendar">📘 Calendar</div>
+          <div class="suggestion-card" data-query="What are the fee details?">📑 Fee Details</div>
+          <div class="suggestion-card" data-query="Tell me about transport">🚌 Transport Info</div>
+          <div class="suggestion-card" data-query="When are the exams?">📅 Exam Schedule</div>
+        </div>
+      </div>
+
+      <!-- Chat header (hidden until first message) -->
+      <div class="chat-header-row" id="chatHeader" style="display:none;">
+        <h4>New Chat</h4>
+        <button class="clear-btn" id="clearChatBtn">🗑️ Clear Chat</button>
+      </div>
+
+      <!-- Messages container -->
+      <div id="messagesArea"></div>
+    </div>
+
+    <!-- Input area -->
+    <div class="input-area">
+      <div class="input-row">
+        <textarea id="userInput" rows="1" placeholder="Type your message here..."></textarea>
+        <button id="sendBtn">➤</button>
+      </div>
+      <div class="disclaimer">EduBot may make mistakes. Verify important information.</div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
